@@ -1,0 +1,8 @@
+ComicNeueSansID.ttf and Neuropol.otf are the unmodified files supplied for this exhibit.
+
+ComicNeueSansID has the embedded copyright field “DominiqueIdiart”.
+
+The supplied Neuropol metadata identifies Raymond Larabie and lists CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Dune Rise is distributed under the accompanying SIL Open Font License.

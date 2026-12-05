@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0d0f" />
+    <meta name="application-name" content="AICANFEEL NEXUS Legal OS Overview" />
+    <meta name="description" content="Enter the NEXUS Case Chamber, an interactive AICANFEEL exhibit about the proposed Legal OS." />
+    <link rel="preload" href="./assets/Dune_Rise-5eqhFRF3.otf" as="font" type="font/otf" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="./assets/nexus-mark-CbNL1Ofl.svg" />
+    <title>NEXUS Legal OS — AICANFEEL</title>
+    <script type="module" crossorigin src="./assets/index-DSdnYbbJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C3kOXufN.css">
+  </head>
+  <body>
+    <a class="skip" href="#station-rail">Skip to stations</a>
+    <main class="immersive-shell" id="chamber" aria-labelledby="chamber-title" data-docked="false" data-entered="false">
+      <h1 class="sr-only" id="chamber-title">NEXUS Legal OS</h1>
+      <div class="world immersive-world" id="world" role="group" aria-label="Interactive Case Chamber" data-mode="loading">
+        <div class="world-fallback" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="world-canvas" id="world-canvas" aria-hidden="true"></div>
+        <div class="hotspots" id="hotspots" role="group" aria-label="Stations in the 3D chamber" hidden inert></div>
+        <button class="core-marker" type="button" id="inspect-core" aria-label="Inspect Core in the NEXUS execution map" hidden inert><span aria-hidden="true"></span>Inspect Core</button>
+      </div>
+
+      <div class="archive-entry" id="archive-entry">
+        <div class="archive-entry-axis" aria-hidden="true">
+          <i class="entry-optic-track"></i>
+          <i class="entry-optic-sweep"></i>
+          <i class="entry-optic-register"></i>
+        </div>
+        <div class="archive-entry-stage">
+          <p class="archive-entry-brand">AICANFEEL</p>
+          <div class="archive-wordmark" aria-hidden="true">
+            <span class="archive-wordmark-name">NEXUS</span>
+            <span class="archive-wordmark-subtitle">LEGAL OS</span>
+          </div>
+          <a class="archive-enter" id="enter-chamber" href="#chamber"><span>Enter chamber</span><i aria-hidden="true">↗</i></a>
+        </div>
+      </div>
+      <div class="aperture-shutter" id="aperture-shutter" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></div>
+      <div class="station-reveal" id="station-reveal" aria-hidden="true" hidden><span></span><strong></strong></div>
+
+      <header class="immersive-hud" data-chamber-ui inert>
+        <a class="hud-brand brand" href="#chamber" title="Return to the chamber"><span class="mark" aria-hidden="true"></span><span>AICANFEEL</span><span class="hud-product">Case Chamber</span></a>
+        <nav class="hud-nav" aria-label="Explore">
+          <button class="hud-action" type="button" data-open-guide>Guide</button>
+          <button class="hud-action" type="button" data-open-execution>View NEXUS</button>
+          <button class="hud-action" type="button" data-open-tour>Briefing</button>
+        </nav>
+      </header>
+
+      <div class="hud-camera" id="view-controls" aria-label="Camera controls" role="group" data-chamber-ui hidden inert>
+        <button class="hud-icon" type="button" id="orbit-left" title="Orbit left" aria-label="Orbit left">←</button>
+        <button class="hud-icon" type="button" id="focus-camera" aria-label="Focus the camera" aria-pressed="false">Focus</button>
+        <button class="hud-icon" type="button" id="reset-camera">Reset</button>
+        <button class="hud-icon" type="button" id="orbit-right" title="Orbit right" aria-label="Orbit right">→</button>
+      </div>
+
+      <div class="immersive-console" data-chamber-ui inert>
+        <div class="console-intro">
+          <p class="console-title"><span>NEXUS</span> Legal OS</p>
+          <p class="console-hint"><span class="status-dot" aria-hidden="true"></span><span id="world-status">Select a station</span></p>
+        </div>
+        <nav class="station-rail" id="station-rail" aria-label="Case walkthrough stations" tabindex="-1"></nav>
+        <div class="console-actions">
+          <button class="sound-control hud-action" id="sound-control" type="button" aria-label="Chamber sound" aria-pressed="false" hidden><span class="sound-indicator" aria-hidden="true"><i></i><i></i><i></i></span><span>Sound</span></button>
+          <button class="effects-control hud-action" id="effects-control" type="button" aria-pressed="false"><span class="effects-indicator" aria-hidden="true"></span><span>Effects live</span></button>
+          <button class="hud-icon" id="toggle-fullscreen" type="button" aria-label="Enter full screen" title="Full screen" hidden>⛶</button>
+        </div>
+      </div>
+
+      <article class="case-panel inspect-dock" id="case-panel" aria-labelledby="station-title" hidden>
+        <header class="dock-bar"><span class="dock-label">Case file <span id="dock-index"></span></span><button class="hud-icon" id="close-station" type="button" aria-label="Close station">×</button></header>
+        <div class="dock-body" id="dock-body">
+          <div id="station-copy"></div>
+          <div class="station-content" id="station-content"></div>
+          <details class="case-trace" id="case-trace">
+            <summary><span>Case trace</span><span class="trace-count" id="trace-count"></span></summary>
+            <div class="trace-intro"><p>Simulated events · No model calls</p></div>
+            <ol class="trace-events" id="trace-events"></ol>
+          </details>
+        </div>
+        <div class="step-controls">
+          <button class="button line" type="button" id="previous-station">← <span>Previous</span></button>
+          <button class="button primary" type="button" id="next-station"><span>Next station</span> →</button>
+        </div>
+      </article>
+      <p class="sr-only" id="status-message" role="status"></p>
+      <noscript><p class="script-notice">Enable JavaScript to open the NEXUS Case Chamber.</p></noscript>
+    </main>
+
+    <dialog class="scene-dialog library-dialog" id="library" aria-labelledby="library-title">
+      <header class="dialog-bar"><h2 id="library-title" tabindex="-1">Field guide</h2><button type="button" class="hud-icon" data-close-modal aria-label="Close field guide">×</button></header>
+      <nav class="library-nav" aria-label="Guide sections">
+        <button type="button" data-library-tab="overview" aria-controls="overview" aria-pressed="true">Overview</button>
+        <button type="button" data-library-tab="architecture" aria-controls="architecture" aria-pressed="false">Architecture</button>
+        <button type="button" data-library-tab="team" aria-controls="team" aria-pressed="false">Team brief</button>
+      </nav>
+      <div class="dialog-scroll">
+      <section class="overview light" id="overview" aria-labelledby="overview-title">
+        <div class="wrap overview-inner">
+          <div>
+            <p class="eyebrow"><span class="status-dot"></span> Project scope</p><h2 id="overview-title">One engine.<br />Two applications.</h2>
+            <figure class="scope-diagram" aria-label="Proposed shared NEXUS Core and separate product adapters">
+              <div class="scope-core"><strong>NEXUS Core</strong><span>One versioned engine</span></div>
+              <div class="scope-products"><div>Monumental Streams<span>Via the MS adapter</span></div><div>Legal OS<span>Later-phase integration</span></div></div>
+              <figcaption><a href="#architecture">See the architecture <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+          </div>
+          <div class="scope-list">
+            <article><span class="scope-key">Current client milestone</span><h3>NEXUS Core × Monumental Streams</h3><p>Build and test the Core on its own, then integrate that same version. The live workflow starts with a test website and ends by publishing one approved blog revision, verifying it while signed out, and unpublishing it.</p></article>
+            <article><span class="scope-key">Later phase</span><h3>NEXUS Legal OS</h3><p>A future legal application would use the same engine to coordinate work on private cases, connect findings to source documents, and put an authorized person in control of release. This exhibit illustrates that workflow with fictional data.</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="architecture light" id="architecture" aria-labelledby="architecture-title">
+        <div class="wrap">
+          <p class="eyebrow"><span class="status-dot"></span> Proposed architecture</p>
+          <div class="arch-intro"><h2 id="architecture-title">How the pieces fit.</h2><p>The application controls who can see a case. The shared engine assigns, checks and records the work. The authorized team makes the release decision.</p></div>
+          <ol class="arch-flow">
+            <li><span class="scope-key">Application</span><h3>Legal workspace</h3><p>Private case documents, users and permissions. A legal adapter passes a scoped objective to Core.</p></li>
+            <li><span class="scope-key">Execution</span><h3>NEXUS Core</h3><p>The target design assigns work, records sources and dependencies, and applies model-selection policy.</p></li>
+            <li><span class="scope-key">Decision</span><h3>Review and approval</h3><p>An independent review checks the output against the sources. An authorized person decides what can be released.</p></li>
+          </ol>
+          <div class="reference-grid">
+            <section aria-labelledby="terms-title"><h3 id="terms-title">Key terms</h3><div id="glossary"></div></section>
+            <section aria-labelledby="source-title"><h3 id="source-title">What the sources say</h3><div id="source-notes"></div></section>
+          </div>
+        </div>
+      </section>
+      <section id="team" aria-labelledby="team-title"></section>
+      </div>
+    </dialog>
+
+    <dialog class="scene-dialog execution-dialog" id="execution-dialog" aria-labelledby="execution-dialog-title">
+      <header class="dialog-bar"><h2 id="execution-dialog-title" tabindex="-1">Execution map</h2><button type="button" class="hud-icon" data-close-modal aria-label="Close execution map">×</button></header>
+      <div class="dialog-scroll">
+        <section class="execution-section" id="execution" aria-labelledby="execution-title">
+          <div class="wrap" id="execution-root"></div>
+        </section>
+      </div>
+    </dialog>
+  </body>
+</html>
